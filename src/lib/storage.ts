@@ -72,8 +72,9 @@ export function saveEditMode(on: boolean) {
   localStorage.setItem(EDIT_MODE_KEY, on ? "1" : "0");
 }
 
-export function resetStore() {
-  if (typeof window === "undefined") return;
-  localStorage.setItem(STORE_KEY, JSON.stringify(DEFAULT_STORE));
+export function resetStore(): StoreData {
+  if (typeof window !== "undefined") {
+    localStorage.setItem(STORE_KEY, JSON.stringify(DEFAULT_STORE));
+  }
   return DEFAULT_STORE;
 }

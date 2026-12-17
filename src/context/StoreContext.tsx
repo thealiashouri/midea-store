@@ -90,7 +90,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const resetToDefault = useCallback(() => {
     const d = resetStore();
-    setStoreState(d);
+    setStoreState(d ?? DEFAULT_STORE);
   }, []);
 
   return (
