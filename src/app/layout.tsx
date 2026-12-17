@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Vazirmatn, Inter } from "next/font/google";
+import { Vazirmatn, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { StoreProvider } from "@/context/StoreContext";
 
@@ -7,12 +7,14 @@ const vazir = Vazirmatn({
   subsets: ["arabic"],
   variable: "--font-vazir",
   display: "swap",
+  weight: ["400", "500", "600", "700", "800"],
 });
 
-const inter = Inter({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-jakarta",
   display: "swap",
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 export const metadata: Metadata = {
@@ -28,7 +30,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="fa" suppressHydrationWarning>
-      <body className={`${vazir.variable} ${inter.variable} font-sans antialiased`}>
+      <body className={`${vazir.variable} ${jakarta.variable} font-sans antialiased`}>
         <StoreProvider>{children}</StoreProvider>
       </body>
     </html>
