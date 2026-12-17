@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: var(--font-vazir), var(--font-inter), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: #fff;
+  color: #0f172a;
+}
+
+/* Better form focus */
+input:focus, textarea:focus, button:focus {
+  outline: none;
+}
+
+/* RTL helpers */
+[dir="rtl"] .me-2 {
+  margin-left: 0.5rem;
+  margin-right: 0;
+}
